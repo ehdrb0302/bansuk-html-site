@@ -1,11 +1,489 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>내 HTML 사이트</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 여름수련회 결산</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f1eb;
+      color: #1f1f1f;
+    }
+
+    .slide {
+      min-height: 100vh;
+      padding: 64px 7vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .cover {
+      background: linear-gradient(135deg, #1f2a24, #6c7a5f);
+      color: white;
+    }
+
+    .eyebrow {
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: 1.05;
+      margin: 0 0 28px;
+      letter-spacing: -0.05em;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.1;
+      margin: 0 0 28px;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin: 0 0 12px;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.7;
+      margin: 0;
+      color: #444;
+    }
+
+    .cover p {
+      color: rgba(255,255,255,0.82);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    }
+
+    .dark-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: white;
+    }
+
+    .number {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+    }
+
+    .label {
+      font-size: 16px;
+      color: #666;
+    }
+
+    .dark-card .label {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .chart-box {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+    }
+
+    canvas {
+      width: 100% !important;
+      max-height: 420px;
+    }
+
+    .list {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 20px;
+      background: white;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .row strong {
+      font-size: 18px;
+    }
+
+    .row span {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .note {
+      margin-top: 24px;
+      font-size: 16px;
+      color: #777;
+    }
+
+    .big-message {
+      font-size: clamp(30px, 4.2vw, 54px);
+      line-height: 1.25;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      color: #222;
+    }
+
+    .highlight {
+      color: #6c7a5f;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .slide {
+        padding: 48px 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>안녕하세요!</h1>
-  <p>GitHub Pages로 만든 HTML 사이트입니다.</p>
+
+  <!-- 1페이지: 표지 -->
+  <section class="slide cover">
+    <div class="eyebrow">2026 Summer Retreat</div>
+    <h1>여름수련회<br>결산 보고</h1>
+    <p>
+      실 수입·지출 기준으로 정리한<br>
+      2026 하계 수련회 재정 및 참여 현황
+    </p>
+
+    <div class="grid">
+      <div class="card dark-card">
+        <div class="number">95명</div>
+        <div class="label">회비 기준 참여 인원</div>
+      </div>
+      <div class="card dark-card">
+        <div class="number">1,524만</div>
+        <div class="label">총 수입</div>
+      </div>
+      <div class="card dark-card">
+        <div class="number">1,524만</div>
+        <div class="label">총 지출</div>
+      </div>
+      <div class="card dark-card">
+        <div class="number">0원</div>
+        <div class="label">최종 잔액</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2페이지: 전체 요약 -->
+  <section class="slide">
+    <div class="eyebrow">Overview</div>
+    <h2>전체 결산 요약</h2>
+
+    <div class="grid">
+      <div class="card">
+        <div class="number">₩15,242,170</div>
+        <div class="label">총 수입</div>
+      </div>
+      <div class="card">
+        <div class="number">₩15,242,170</div>
+        <div class="label">총 지출</div>
+      </div>
+      <div class="card">
+        <div class="number">₩0</div>
+        <div class="label">잔액</div>
+      </div>
+      <div class="card">
+        <div class="number">95명</div>
+        <div class="label">회비 기준 참여 인원</div>
+      </div>
+    </div>
+
+    <p class="note">
+      ※ 시트의 「하계 수련회 실 수입/지출」 영역 기준입니다.
+    </p>
+  </section>
+
+  <!-- 3페이지: 참여 구성 -->
+  <section class="slide">
+    <div class="eyebrow">Participants</div>
+    <div class="two-col">
+      <div>
+        <h2>참여 형태별 인원</h2>
+        <p>
+          회비 납부 항목 기준으로 보면 전참 30명, 부분참 34명,
+          집회만 참석 31명으로 정리됩니다.
+        </p>
+
+        <div class="list">
+          <div class="row">
+            <strong>전참</strong>
+            <span>30명</span>
+          </div>
+          <div class="row">
+            <strong>부분참 A</strong>
+            <span>27명</span>
+          </div>
+          <div class="row">
+            <strong>부분참 B</strong>
+            <span>7명</span>
+          </div>
+          <div class="row">
+            <strong>집회만 참석</strong>
+            <span>31명</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="participantChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4페이지: 수입 구성 -->
+  <section class="slide">
+    <div class="eyebrow">Income</div>
+    <div class="two-col">
+      <div>
+        <h2>수입 구성</h2>
+        <p>
+          전체 수입은 회비, 수련회 예산, 찬조금, 특별예산 청구,
+          청년부 예비비로 구성되었습니다.
+        </p>
+
+        <div class="list">
+          <div class="row">
+            <strong>회비 합계</strong>
+            <span>₩4,790,000</span>
+          </div>
+          <div class="row">
+            <strong>수련회 예산</strong>
+            <span>₩4,410,000</span>
+          </div>
+          <div class="row">
+            <strong>찬조금</strong>
+            <span>₩3,100,000</span>
+          </div>
+          <div class="row">
+            <strong>특별예산 청구</strong>
+            <span>₩2,864,500</span>
+          </div>
+          <div class="row">
+            <strong>청년부 예비비</strong>
+            <span>₩77,670</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="incomeChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5페이지: 지출 구성 -->
+  <section class="slide">
+    <div class="eyebrow">Expense</div>
+    <div class="two-col">
+      <div>
+        <h2>지출 구성</h2>
+        <p>
+          실제 지출은 장소 대관, 식비, 외부 찬양팀 섭외비,
+          차량 대여비, 기타 운영비 중심으로 사용되었습니다.
+        </p>
+
+        <div class="list">
+          <div class="row">
+            <strong>장소 대관</strong>
+            <span>₩4,700,000</span>
+          </div>
+          <div class="row">
+            <strong>식비/야식</strong>
+            <span>₩5,846,680</span>
+          </div>
+          <div class="row">
+            <strong>외부 찬양팀 섭외비</strong>
+            <span>₩2,500,000</span>
+          </div>
+          <div class="row">
+            <strong>차량 대여비</strong>
+            <span>₩780,000</span>
+          </div>
+          <div class="row">
+            <strong>기타 운영비</strong>
+            <span>₩1,415,490</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="expenseChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6페이지: 한 줄 결론 -->
+  <section class="slide">
+    <div class="eyebrow">Closing</div>
+    <p class="big-message">
+      이번 수련회는 총 <span class="highlight">95명</span>의 참여를 기준으로,<br>
+      실 수입과 실 지출이 동일하게 정리되어<br>
+      최종 잔액 <span class="highlight">0원</span>으로 마감되었습니다.
+    </p>
+  </section>
+
+  <script>
+    const moneyFormat = (value) => {
+      return new Intl.NumberFormat("ko-KR", {
+        style: "currency",
+        currency: "KRW",
+        maximumFractionDigits: 0
+      }).format(value);
+    };
+
+    new Chart(document.getElementById("participantChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["전참", "부분참 A", "부분참 B", "집회만-저녁포함", "집회만-0끼"],
+        datasets: [{
+          data: [30, 27, 7, 24, 7]
+        }]
+      },
+      options: {
+        plugins: {
+          legend: {
+            position: "bottom"
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `${context.label}: ${context.raw}명`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("incomeChart"), {
+      type: "bar",
+      data: {
+        labels: ["회비", "수련회 예산", "찬조금", "특별예산", "청년부 예비비"],
+        datasets: [{
+          label: "수입",
+          data: [4790000, 4410000, 3100000, 2864500, 77670]
+        }]
+      },
+      options: {
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return moneyFormat(context.raw);
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: function(value) {
+                return (value / 10000).toLocaleString() + "만";
+              }
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("expenseChart"), {
+      type: "bar",
+      data: {
+        labels: ["장소 대관", "식비/야식", "찬양팀", "차량 대여", "기타 운영비"],
+        datasets: [{
+          label: "지출",
+          data: [4700000, 5846680, 2500000, 780000, 1415490]
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return moneyFormat(context.raw);
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: {
+              callback: function(value) {
+                return (value / 10000).toLocaleString() + "만";
+              }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
 </body>
 </html>
